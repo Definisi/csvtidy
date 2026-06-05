@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "csvtidy"
+version = "0.1.0"
+description = "A small, well-tested CLI that cleans messy CSV files so you stop fixing them by hand."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "wahyu" }]
+keywords = ["csv", "cleaning", "data", "cli", "automation"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Environment :: Console",
+  "Topic :: Utilities",
+]
+
+[project.scripts]
+csvtidy = "csvtidy.cli:main"
+
+[project.urls]
+Source = "https://github.com/Definisi/csvtidy"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/csvtidy"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
